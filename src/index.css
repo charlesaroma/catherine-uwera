@@ -1,0 +1,16 @@
+
+
+@import "tailwindcss";
+
+/* Global styles */
+html, body {
+  @apply bg-black text-white font-sans scroll-smooth;
+}
+
+h1, h2, h3, h4 {
+  @apply font-bold tracking-wide;
+}
+
+a {
+  @apply transition-colors duration-300;
+}
