@@ -25,9 +25,11 @@ const ContactForm = () => {
       initial={{ opacity: 0, x: -30 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, delay: 0.2 }}
-      className="bg-gray-800/50 rounded-2xl p-8"
+      className="border border-white/10 rounded-lg p-8 md:p-10"
     >
-      <h2 className="text-2xl font-bold mb-6">Send Me a Message</h2>
+      <h2 className="text-[1.9375rem] font-serif font-bold text-white mb-8 tracking-[-0.015em]">
+        Send Me a Message
+      </h2>
       <Formik
         initialValues={{ name: "", email: "", message: "" }}
         validationSchema={schema}
@@ -39,18 +41,18 @@ const ContactForm = () => {
               <Field
                 name="name"
                 placeholder="Your Name"
-                className="w-full p-4 rounded-lg bg-gray-900 border border-gray-700 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 text-white placeholder-gray-400"
+                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none"
               />
-              <ErrorMessage name="name" component="div" className="text-red-400 text-sm mt-1" />
+              <ErrorMessage name="name" component="div" className="text-[#50C878] text-sm mt-2" />
             </div>
             <div>
               <Field
                 name="email"
                 type="email"
                 placeholder="Your Email"
-                className="w-full p-4 rounded-lg bg-gray-900 border border-gray-700 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 text-white placeholder-gray-400"
+                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none"
               />
-              <ErrorMessage name="email" component="div" className="text-red-400 text-sm mt-1" />
+              <ErrorMessage name="email" component="div" className="text-[#50C878] text-sm mt-2" />
             </div>
             <div>
               <Field
@@ -58,14 +60,14 @@ const ContactForm = () => {
                 as="textarea"
                 placeholder="Your Message"
                 rows="6"
-                className="w-full p-4 rounded-lg bg-gray-900 border border-gray-700 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 text-white placeholder-gray-400 resize-none"
+                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] resize-none outline-none"
               />
-              <ErrorMessage name="message" component="div" className="text-red-400 text-sm mt-1" />
+              <ErrorMessage name="message" component="div" className="text-[#50C878] text-sm mt-2" />
             </div>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-pink-600 to-purple-600 py-4 rounded-lg hover:from-pink-700 hover:to-purple-700 transition-all duration-300 font-semibold disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105"
+              className="w-full border border-[#50C878] text-[#50C878] py-4 rounded hover:bg-[#50C878] hover:text-black transition-all duration-300 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>

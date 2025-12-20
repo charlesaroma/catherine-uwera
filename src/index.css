@@ -1,14 +1,17 @@
-
-
 @import "tailwindcss";
 
-/* Global styles */
-html, body {
-  @apply bg-black text-white font-sans scroll-smooth;
+@theme {
+  --color-emerald: #50C878;
+  --color-dim-gray: #A0A0A0;
 }
 
-h1, h2, h3, h4 {
-  @apply font-bold tracking-wide;
+/* Global styles using Tailwind */
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  @apply bg-black text-white;
 }
 
 a {

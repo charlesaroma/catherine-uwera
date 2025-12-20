@@ -5,14 +5,16 @@ import ContactInfo from "../../components/4.ContactComponents/3.ContactInfo.jsx"
 
 function ContactPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white">
+    <div className="min-h-screen bg-black text-white">
       <ContactHeroSection />
-      <div className="max-w-6xl mx-auto px-6 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12">
-          <ContactForm />
-          <ContactInfo />
+      <section className="py-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12">
+            <ContactForm />
+            <ContactInfo />
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
