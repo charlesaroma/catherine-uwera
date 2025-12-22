@@ -45,7 +45,7 @@ const Navigation = () => {
       <a
         href="#hero"
         onClick={(e) => handleNavClick(e, "#hero")}
-        className="font-bold text-xl md:text-2xl font-serif text-white hover:text-[#50C878] transition-colors duration-300"
+        className="font-bold text-xl md:text-2xl font-serif text-white hover:text-[#50C878] transition-colors duration-300 relative z-50"
       >
         Catherine
       </a>
@@ -73,7 +73,7 @@ const Navigation = () => {
       </div>
 
       {/* Mobile Menu Button */}
-      <div className="md:hidden flex items-center">
+      <div className="md:hidden flex items-center relative z-50">
         <button onClick={toggleMenu} className="focus:outline-none">
           {isOpen ? (
             <Icon icon="lucide:x" className="w-8 h-8" />
@@ -90,14 +90,14 @@ const Navigation = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-black/80 backdrop-blur-md flex flex-col items-center py-4 space-y-4 md:hidden"
+            className="fixed inset-0 h-screen w-screen bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center space-y-8 md:hidden z-40"
           >
             {navLinks.map((link) => (
               <a
                 key={link.title}
                 href={link.hash}
                 onClick={(e) => handleNavClick(e, link.hash)}
-                className="text-lg font-light text-white/80 hover:text-[#50C878] transition-colors duration-300 w-full text-center py-2"
+                className="text-3xl font-serif font-light text-white/90 hover:text-[#50C878] transition-colors duration-300"
               >
                 {link.title}
               </a>
@@ -105,7 +105,7 @@ const Navigation = () => {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="px-4 py-2 border border-[#50C878] text-[#50C878] hover:bg-[#50C878] hover:text-black transition-all duration-300 text-sm font-medium"
+              className="px-8 py-3 border border-[#50C878] text-[#50C878] text-xl hover:bg-[#50C878] hover:text-black transition-all duration-300 font-medium"
             >
               Book Now
             </a>
