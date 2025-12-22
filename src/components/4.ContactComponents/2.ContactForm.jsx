@@ -23,57 +23,63 @@ const ContactForm = () => {
   return (
     <motion.div
       initial={{ opacity: 0, x: -30 }}
-      animate={{ opacity: 1, x: 0 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.2 }}
-      className="border border-white/10 rounded-lg p-8 md:p-10"
+      className="relative border border-white/10 rounded-lg p-6 md:p-8 bg-black/30 backdrop-blur-sm"
     >
-      <h2 className="text-[1.9375rem] font-serif font-bold text-white mb-8 tracking-[-0.015em]">
-        Send Me a Message
-      </h2>
-      <Formik
-        initialValues={{ name: "", email: "", message: "" }}
-        validationSchema={schema}
-        onSubmit={handleSubmit}
-      >
-        {({ isSubmitting }) => (
-          <Form className="space-y-6">
-            <div>
-              <Field
-                name="name"
-                placeholder="Your Name"
-                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none"
-              />
-              <ErrorMessage name="name" component="div" className="text-[#50C878] text-sm mt-2" />
-            </div>
-            <div>
-              <Field
-                name="email"
-                type="email"
-                placeholder="Your Email"
-                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none"
-              />
-              <ErrorMessage name="email" component="div" className="text-[#50C878] text-sm mt-2" />
-            </div>
-            <div>
-              <Field
-                name="message"
-                as="textarea"
-                placeholder="Your Message"
-                rows="6"
-                className="w-full p-4 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] resize-none outline-none"
-              />
-              <ErrorMessage name="message" component="div" className="text-[#50C878] text-sm mt-2" />
-            </div>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full border border-[#50C878] text-[#50C878] py-4 rounded hover:bg-[#50C878] hover:text-black transition-all duration-300 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? "Sending..." : "Send Message"}
-            </button>
-          </Form>
-        )}
-      </Formik>
+      {/* Subtle Glow Effect */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-[#50C878]/20 to-[#50C878]/5 rounded-lg blur-xl opacity-50"></div>
+
+      <div className="relative z-10">
+        <h3 className="text-[1.5rem] font-serif font-bold text-white mb-6 tracking-[-0.015em]">
+          Send Me a Message
+        </h3>
+        <Formik
+          initialValues={{ name: "", email: "", message: "" }}
+          validationSchema={schema}
+          onSubmit={handleSubmit}
+        >
+          {({ isSubmitting }) => (
+            <Form className="space-y-4">
+              <div>
+                <Field
+                  name="name"
+                  placeholder="Your Name"
+                  className="w-full p-3 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none text-sm"
+                />
+                <ErrorMessage name="name" component="div" className="text-[#50C878] text-xs mt-1" />
+              </div>
+              <div>
+                <Field
+                  name="email"
+                  type="email"
+                  placeholder="Your Email"
+                  className="w-full p-3 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] outline-none text-sm"
+                />
+                <ErrorMessage name="email" component="div" className="text-[#50C878] text-xs mt-1" />
+              </div>
+              <div>
+                <Field
+                  name="message"
+                  as="textarea"
+                  placeholder="Your Message"
+                  rows="4"
+                  className="w-full p-3 rounded bg-black/50 border border-white/10 focus:ring-2 focus:ring-[#50C878] focus:border-[#50C878] transition-all duration-300 text-white placeholder-[#A0A0A0] resize-none outline-none text-sm"
+                />
+                <ErrorMessage name="message" component="div" className="text-[#50C878] text-xs mt-1" />
+              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full border border-[#50C878] text-[#50C878] py-3 rounded hover:bg-[#50C878] hover:text-black transition-all duration-300 font-medium disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+              </button>
+            </Form>
+          )}
+        </Formik>
+      </div>
     </motion.div>
   );
 };

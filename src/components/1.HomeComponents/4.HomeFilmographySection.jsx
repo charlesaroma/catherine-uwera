@@ -4,8 +4,8 @@ import { projects } from '../../data/projects.js';
 
 const HomeFilmographySection = () => {
   return (
-    <section id="projects" className="py-16 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section id="projects" className="min-h-screen flex items-center justify-center pt-16 px-6">
+      <div className="max-w-4xl mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,7 +16,7 @@ const HomeFilmographySection = () => {
           <h2 className="text-[1.9375rem] md:text-[2.4375rem] font-serif font-bold text-white mb-8 tracking-[-0.015em]">
             Notable Projects
           </h2>
-          
+
           <div className="space-y-0">
             {projects.map((project, index) => (
               <motion.div

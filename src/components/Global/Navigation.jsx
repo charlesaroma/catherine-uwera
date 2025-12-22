@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 
-// Navigation component with a mobile-responsive menu.
+// Navigation component with a mobile-responsive menu for single-page portfolio
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,23 +18,20 @@ const Navigation = () => {
   }, []);
 
   const navLinks = [
-    { title: "About", path: "/", hash: "#about" },
-    { title: "Specs", path: "/", hash: "#specs" },
-    { title: "Projects", path: "/", hash: "#projects" },
-    { title: "Contact", path: "/", hash: "#contact" },
+    { title: "About", hash: "#about" },
+    { title: "Skills", hash: "#skills" },
+    { title: "Projects", hash: "#projects" },
+    { title: "Gallery", hash: "#gallery" },
+    { title: "Contact", hash: "#contact" },
   ];
 
   const handleNavClick = (e, hash) => {
-    if (location.pathname === "/" && hash) {
-      e.preventDefault();
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-      setIsOpen(false);
-    } else {
-      setIsOpen(false);
+    e.preventDefault();
+    const element = document.querySelector(hash);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
     }
+    setIsOpen(false);
   };
 
   const toggleMenu = () => {
@@ -44,31 +39,37 @@ const Navigation = () => {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center text-white transition-all duration-300 ${
-      isScrolled ? 'bg-black/60 backdrop-blur-md' : 'bg-transparent'
-    }`}>
+    <nav className={`fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center text-white transition-all duration-300 ${isScrolled ? 'bg-black/60 backdrop-blur-md' : 'bg-transparent'
+      }`}>
       {/* Logo/Name */}
-      <div className="font-bold text-xl md:text-2xl font-serif text-white">Catherine</div>
+      <a
+        href="#hero"
+        onClick={(e) => handleNavClick(e, "#hero")}
+        className="font-bold text-xl md:text-2xl font-serif text-white hover:text-[#50C878] transition-colors duration-300"
+      >
+        Catherine
+      </a>
 
       {/* Desktop Navigation */}
       <div className="hidden md:flex items-center space-x-8">
         {navLinks.map((link) => (
-          <Link
+          <a
             key={link.title}
-            to={link.path + link.hash}
+            href={link.hash}
             onClick={(e) => handleNavClick(e, link.hash)}
-            className="text-base font-light text-white/80 hover:text-white transition-colors duration-300"
+            className="text-base font-light text-white/80 hover:text-[#50C878] hover:scale-105 transition-all duration-300 relative group"
           >
             {link.title}
-          </Link>
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#50C878] transition-all duration-300 group-hover:w-full"></span>
+          </a>
         ))}
-        <Link
-          to="/#contact"
+        <a
+          href="#contact"
           onClick={(e) => handleNavClick(e, "#contact")}
           className="px-4 py-2 border border-[#50C878] text-[#50C878] hover:bg-[#50C878] hover:text-black transition-all duration-300 text-sm font-medium"
         >
           Book Now
-        </Link>
+        </a>
       </div>
 
       {/* Mobile Menu Button */}
@@ -92,22 +93,22 @@ const Navigation = () => {
             className="absolute top-full left-0 w-full bg-black/80 backdrop-blur-md flex flex-col items-center py-4 space-y-4 md:hidden"
           >
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.title}
-                to={link.path + link.hash}
+                href={link.hash}
                 onClick={(e) => handleNavClick(e, link.hash)}
-                className="text-lg font-light text-white/80 hover:text-white transition-colors duration-300 w-full text-center py-2"
+                className="text-lg font-light text-white/80 hover:text-[#50C878] transition-colors duration-300 w-full text-center py-2"
               >
                 {link.title}
-              </Link>
+              </a>
             ))}
-            <Link
-              to="/#contact"
+            <a
+              href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
               className="px-4 py-2 border border-[#50C878] text-[#50C878] hover:bg-[#50C878] hover:text-black transition-all duration-300 text-sm font-medium"
             >
               Book Now
-            </Link>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

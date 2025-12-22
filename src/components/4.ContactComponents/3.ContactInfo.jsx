@@ -25,69 +25,76 @@ const ContactInfo = () => {
   return (
     <motion.div
       initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.4 }}
-      className="space-y-8"
+      className="relative"
     >
-      <div>
-        <h2 className="text-[1.9375rem] font-serif font-bold text-white mb-8 tracking-[-0.015em]">
-          Contact Information
-        </h2>
-        <div className="space-y-6">
-          <div className="flex items-center space-x-4 pb-6 border-b border-white/10">
-            <div className="border border-[#50C878] p-3 rounded-full">
-              <Icon icon="lucide:phone" className="w-5 h-5 text-[#50C878]" />
+      {/* Subtle Glow Effect */}
+
+
+      <div className="relative z-10 space-y-6">
+        <div>
+          <h3 className="text-[1.5rem] font-serif font-bold text-white mb-6 tracking-[-0.015em]">
+            Contact Information
+          </h3>
+          <div className="space-y-4">
+            <div className="flex items-center space-x-4 pb-4 border-b border-white/10">
+              <div className="border border-[#50C878] p-2 rounded-full">
+                <Icon icon="lucide:phone" className="w-4 h-4 text-[#50C878]" />
+              </div>
+              <div>
+                <p className="font-medium text-white text-sm mb-0.5">Phone</p>
+                <a href={`tel:${personalInfo.contact.phone}`} className="text-[#A0A0A0] hover:text-[#50C878] transition-colors text-sm">
+                  {personalInfo.contact.phone}
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="font-medium text-white mb-1">Phone</p>
-              <a href={`tel:${personalInfo.contact.phone}`} className="text-[#A0A0A0] hover:text-[#50C878] transition-colors">
-                {personalInfo.contact.phone}
-              </a>
+            <div className="flex items-center space-x-4 pb-4 border-b border-white/10">
+              <div className="border border-[#50C878] p-2 rounded-full">
+                <Icon icon="lucide:mail" className="w-4 h-4 text-[#50C878]" />
+              </div>
+              <div>
+                <p className="font-medium text-white text-sm mb-0.5">Email</p>
+                <a href={`mailto:${personalInfo.contact.email}`} className="text-[#A0A0A0] hover:text-[#50C878] transition-colors break-all text-sm">
+                  {personalInfo.contact.email}
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center space-x-4 pb-6 border-b border-white/10">
-            <div className="border border-[#50C878] p-3 rounded-full">
-              <Icon icon="lucide:mail" className="w-5 h-5 text-[#50C878]" />
-            </div>
-            <div>
-              <p className="font-medium text-white mb-1">Email</p>
-              <a href={`mailto:${personalInfo.contact.email}`} className="text-[#A0A0A0] hover:text-[#50C878] transition-colors break-all">
-                {personalInfo.contact.email}
-              </a>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="border border-[#50C878] p-3 rounded-full">
-              <Icon icon="lucide:map-pin" className="w-5 h-5 text-[#50C878]" />
-            </div>
-            <div>
-              <p className="font-medium text-white mb-1">Location</p>
-              <p className="text-[#A0A0A0]">{personalInfo.contact.location}</p>
+            <div className="flex items-center space-x-4">
+              <div className="border border-[#50C878] p-2 rounded-full">
+                <Icon icon="lucide:map-pin" className="w-4 h-4 text-[#50C878]" />
+              </div>
+              <div>
+                <p className="font-medium text-white text-sm mb-0.5">Location</p>
+                <p className="text-[#A0A0A0] text-sm">{personalInfo.contact.location}</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Social Media */}
-      <div>
-        <h3 className="text-[1.5625rem] font-serif font-semibold text-white mb-6 leading-[1.3]">
-          Follow Me
-        </h3>
-        <div className="flex space-x-4">
-          {socialLinks.map((social, index) => (
-            <motion.a
-              key={social.name}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 * index }}
-              className="border border-[#50C878] p-4 rounded-full hover:bg-[#50C878] transition-all duration-300 hover:scale-110 group"
-            >
-              <Icon icon={social.icon} className="w-5 h-5 text-[#50C878] group-hover:text-black transition-colors" />
-            </motion.a>
-          ))}
+        {/* Social Media */}
+        <div>
+          <h4 className="text-[1.25rem] font-serif font-semibold text-white mb-4 leading-[1.3]">
+            Follow Me
+          </h4>
+          <div className="flex space-x-3">
+            {socialLinks.map((social, index) => (
+              <motion.a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 * index }}
+                className="border border-[#50C878] p-3 rounded-full hover:bg-[#50C878] transition-all duration-300 hover:scale-110 group"
+              >
+                <Icon icon={social.icon} className="w-4 h-4 text-[#50C878] group-hover:text-black transition-colors" />
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>
